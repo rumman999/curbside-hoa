@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { cureState, unpaid, usd } from "@/lib/data";
 import { CaseRow, Empty, H1, Loading } from "@/components/bits";
@@ -7,10 +9,13 @@ import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
   const { cases, properties, ready, role } = useStore();
+  const router = useRouter();
+  useEffect(() => { if (ready && role === "Resident") router.replace("/resident"); }, [ready, role, router]);
   if (!ready) return <Loading />;
   if (role === "Resident") return <Empty>Residents see their notices under <Link className="underline text-[#1F5C3F]" href="/resident">My notices</Link>.</Empty>;
   const prop = (id: string) => properties.find((p) => p.id === id);
-  const overdue = cases.filter((c) => cureState(c) === "overdue");
+  const overdue = cases.filter((c) => cureState(c) === "overdue" && c.status !== "Fined");
+  const overdueFined = cases.filter((c) => cureState(c) === "overdue" && c.status === "Fined");
   const dueSoon = cases.filter((c) => cureState(c) === "due");
   const pending = cases.filter((c) => c.status === "Pending review");
   const counts = new Map<string, number>();
@@ -27,8 +32,8 @@ export default function Dashboard() {
       <section className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0 rounded-[4px] border-2 border-[#B3261E] p-4 md:p-6" data-testid="overdue-panel">
           <div className="font-cond text-[120px] font-bold leading-none text-[#B3261E] tabular-nums">{overdue.length}</div>
-          <h2 className="font-cond text-2xl font-semibold uppercase">Overdue cures</h2>
-          <p className="text-sm text-[#45554B]">Notices past their cure date with no closing re-inspection.</p>
+          <h2 className="font-cond text-2xl font-semibold uppercase">Overdue notices</h2>
+          <p className="text-sm text-[#45554B]">Notices past their cure date, not yet fined. <span data-testid="overdue-fined">{overdueFined.length} fined case{overdueFined.length === 1 ? " is" : "s are"} also past a cure date</span> (see <Link className="underline" href="/cases?status=Fined">fined cases</Link>).</p>
           <div className="mt-4">
             {overdue.length ? overdue.map((c) => <CaseRow key={c.id} c={c} p={prop(c.propertyId)} />) : <Empty>Nothing overdue.</Empty>}
           </div>

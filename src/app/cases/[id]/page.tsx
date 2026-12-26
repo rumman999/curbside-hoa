@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CureTag, Empty, Loading, Plaque, StatusTag } from "@/components/bits";
+import { Illustration } from "@/components/illustration";
 
 const sel = "mt-1 h-10 w-full rounded-[4px] border border-[#8A9A8E] bg-white px-2";
 
@@ -94,7 +95,12 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
         <div className="space-y-6">
           <section className="rounded-[4px] bg-[#E9EFE7] p-5 space-y-3">
             <h2 className="font-cond text-xl font-semibold uppercase">Inspection evidence</h2>
-            {c.photo ? <img src={c.photo} alt="Inspection photo" className="max-h-72 rounded-[4px] border border-[#C9D3C6]" /> : <p className="text-sm text-[#45554B]">No photo on file.</p>}
+            {c.photo ? <img src={c.photo} alt="Inspection photo" className="max-h-96 w-full rounded-[4px] border border-[#C9D3C6] bg-white object-contain" /> : c.sample ? (
+              <figure data-testid="sample-illustration">
+                <Illustration ruleId={c.sample} number={p.number} className="w-full rounded-[4px] border border-[#C9D3C6]" />
+                <figcaption className="mt-1 text-xs font-semibold uppercase tracking-wide">Sample illustration</figcaption>
+              </figure>
+            ) : <p className="text-sm text-[#45554B]">No photo on file.</p>}
             <p>&ldquo;{c.note}&rdquo;</p>
             <div className="border-t border-[#C9D3C6] pt-3 text-sm">
               <span className="rounded-[4px] border border-[#17231D] bg-white px-2 py-0.5 text-xs font-bold uppercase">{c.source}</span>

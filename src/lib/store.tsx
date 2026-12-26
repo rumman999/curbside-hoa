@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { Case, Property, Role, TimelineEntry, seed } from "./data";
 
-const KEY = "curbside-v1";
+const KEY = "curbside-v2"; // bumped so returning visitors load the seed with sample illustrations
 interface State { properties: Property[]; cases: Case[] }
 interface Store extends State {
   ready: boolean;

@@ -49,7 +49,9 @@ export interface Case {
   severity: Severity;
   confidence: number;
   reason: string;
-  source: "Rule-based suggestion" | "AI analysis (Claude)";
+  source: "Rule-based suggestion" | "AI suggestion";
+  aiDraft?: string;
+  sample?: string; // ruleId of the sample illustration shown for seeded cases
   note: string;
   photo?: string;
   proofPhoto?: string;
@@ -90,6 +92,7 @@ export interface Suggestion {
   reason: string;
   source: Case["source"];
   matched: string[];
+  aiDraft?: string;
 }
 
 /** Deterministic keyword engine; confidence reflects how many rule keywords matched. */
@@ -116,13 +119,13 @@ export function ruleEngine(note: string): Suggestion {
   };
 }
 
-export function draftNotice(c: Pick<Case, "ruleId" | "note" | "cureDate">, p: Property): string {
+export function draftNotice(c: Pick<Case, "ruleId" | "note" | "cureDate" | "aiDraft">, p: Property): string {
   const r = ruleById(c.ruleId);
   return `Dear ${p.owner},
 
 During a routine inspection of ${p.number} ${p.street}, our inspector observed a condition that does not comply with ${r.section}: ${r.title}.
 
-Inspector note: "${c.note}"
+Inspector note: "${c.note}"${c.aiDraft ? `\n\n${c.aiDraft}` : ""}
 
 Please correct this condition by ${c.cureDate ? fmtDate(c.cureDate) : "the cure date"}. If it is not corrected, a fine of ${usd(r.fines[0])} may be assessed under the published fine schedule. You may upload proof of correction or file an appeal in the resident portal.
 
@@ -208,6 +211,7 @@ export function seed(): { properties: Property[]; cases: Case[] } {
       reason: sug.reason,
       source: "Rule-based suggestion",
       note,
+      sample: ruleId,
       createdAt,
       cureDate,
       fines: [],

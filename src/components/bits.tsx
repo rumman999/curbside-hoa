@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Case, cureState, fmtDate, Property, ruleById } from "@/lib/data";
+import { Illustration } from "@/components/illustration";
 
 export function Plaque({ number, size = "md" }: { number: string; size?: "sm" | "md" | "xl" }) {
   const cls = size === "xl" ? "text-8xl md:text-9xl px-5 py-1" : size === "md" ? "text-4xl px-3 py-0.5" : "text-2xl px-2";
@@ -23,6 +24,7 @@ export function CaseRow({ c, p, extra }: { c: Case; p?: Property; extra?: React.
   return (
     <Link href={`/cases/${c.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#C9D3C6] py-3 hover:bg-[#E9EFE7] px-2">
       <Plaque number={p?.number ?? "?"} size="sm" />
+      <Thumb c={c} number={p?.number ?? ""} />
       <div className="min-w-0 flex-1 basis-48">
         <div className="truncate font-semibold">{ruleById(c.ruleId).title}</div>
         <div className="truncate text-sm text-[#45554B]">{p ? `${p.street} · ${p.owner}` : "Unknown property"} · {c.id.toUpperCase()}</div>
@@ -46,4 +48,10 @@ export function Empty({ children }: { children: React.ReactNode }) {
 
 export function H1({ children }: { children: React.ReactNode }) {
   return <h1 className="font-cond text-4xl font-bold uppercase tracking-wide">{children}</h1>;
+}
+
+export function Thumb({ c, number }: { c: Case; number: string }) {
+  if (c.photo) return <img src={c.photo} alt="" className="h-12 w-16 shrink-0 rounded-[4px] border border-[#C9D3C6] object-cover" />;
+  if (c.sample) return <Illustration ruleId={c.sample} number={number} className="h-12 w-16 shrink-0 rounded-[4px] border border-[#C9D3C6]" />;
+  return null;
 }
