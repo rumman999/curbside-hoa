@@ -130,6 +130,8 @@
 }
 /* Curbside theme — see DESIGN.md */
 :root {
+  --font-barlow: 'Barlow';
+  --font-barlow-condensed: 'Barlow Condensed';
   --background: #ffffff;
   --foreground: #17231D;
   --card: #ffffff;
