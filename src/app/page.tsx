@@ -25,7 +25,7 @@ export default function Dashboard() {
         <Link href="/inspect"><Button size="lg" className="h-11 px-5 text-base">Log an inspection</Button></Link>
       </div>
       <section className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-[4px] border-2 border-[#B3261E] p-6" data-testid="overdue-panel">
+        <div className="min-w-0 rounded-[4px] border-2 border-[#B3261E] p-4 md:p-6" data-testid="overdue-panel">
           <div className="font-cond text-[120px] font-bold leading-none text-[#B3261E] tabular-nums">{overdue.length}</div>
           <h2 className="font-cond text-2xl font-semibold uppercase">Overdue cures</h2>
           <p className="text-sm text-[#45554B]">Notices past their cure date with no closing re-inspection.</p>
@@ -33,7 +33,7 @@ export default function Dashboard() {
             {overdue.length ? overdue.map((c) => <CaseRow key={c.id} c={c} p={prop(c.propertyId)} />) : <Empty>Nothing overdue.</Empty>}
           </div>
         </div>
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <div className="rounded-[4px] bg-[#E9EFE7] p-5">
             <div className="flex items-baseline justify-between"><h2 className="font-cond text-xl font-semibold uppercase">Unpaid fines</h2><span className="font-cond text-3xl font-bold tabular-nums" data-testid="unpaid-total">{usd(unpaidTotal)}</span></div>
             <ul className="mt-2 text-sm">

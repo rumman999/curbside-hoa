@@ -137,7 +137,7 @@ export const addDays = (iso: string, d: number) => new Date(new Date(iso).getTim
 export const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 8)}`;
 
 export function cureState(c: Case): "overdue" | "due" | "ok" | null {
-  if (!c.cureDate || !["Notice sent", "Appealed", "Proof submitted"].includes(c.status)) return null;
+  if (!c.cureDate || !["Notice sent", "Appealed", "Proof submitted", "Fined"].includes(c.status)) return null;
   const days = (new Date(c.cureDate).getTime() - Date.now()) / 864e5;
   if (days < 0) return "overdue";
   if (days <= 5) return "due";

@@ -23,8 +23,8 @@ export function Header() {
         <Link href="/" className="font-cond text-2xl font-bold uppercase tracking-wide">
           Curbside <span className="font-medium text-[#1F5C3F]">Willow Creek Commons</span>
         </Link>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-sm font-medium" id="role-label">Viewing as</span>
+        <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+          <span className="sr-only text-sm font-medium sm:not-sr-only" id="role-label">Viewing as</span>
           <div role="radiogroup" aria-labelledby="role-label" className="flex rounded-[4px] border border-[#17231D]">
             {(["Manager", "Inspector", "Resident"] as Role[]).map((r) => (
               <button
@@ -46,7 +46,7 @@ export function Header() {
             Reset demo
           </button>
         </div>
-        <nav className="flex w-full gap-1 overflow-x-auto pb-1 text-sm font-semibold">
+        <nav className="flex w-full flex-wrap gap-1 pb-1 text-sm font-semibold">
           {NAV.filter((n) => n.roles.includes(role)).map((n) => {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (

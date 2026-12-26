@@ -170,7 +170,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             <section className="rounded-[4px] border-2 border-[#1F5C3F] p-4 space-y-3" data-testid="reinspect">
               <h2 className="font-cond text-xl font-semibold uppercase">Re-inspection</h2>
               <p className="text-sm">Fail assesses {usd(nextFine)} per {rule.section} schedule.</p>
-              <div className="flex flex-wrap gap-2"><Button onClick={() => reinspect(true)}>Passed — close case</Button><Button variant="destructive" onClick={() => reinspect(false)}>Failed — assess fine</Button></div>
+              <div className="flex flex-wrap gap-2"><Button onClick={() => reinspect(true)}>Passed — close case</Button><Button className="bg-[#B3261E] text-white hover:bg-[#8F1E18]" onClick={() => reinspect(false)}>Failed — assess fine</Button></div>
               {c.status === "Appealed" && role === "Manager" && (
                 <div className="flex flex-wrap gap-2 border-t border-[#C9D3C6] pt-3">
                   <Button variant="outline" onClick={() => save(log({ ...c, status: "Notice sent" }, role, "Appeal denied. Notice stands."))}>Deny appeal</Button>
@@ -201,7 +201,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             </ol>
           </section>
           {role === "Manager" && (
-            <Button variant="destructive" onClick={() => { if (confirm("Delete this case permanently?")) { deleteCase(c.id); router.push("/cases"); } }}>Delete case</Button>
+            <Button className="bg-[#B3261E] text-white hover:bg-[#8F1E18]" onClick={() => { if (confirm("Delete this case permanently?")) { deleteCase(c.id); router.push("/cases"); } }}>Delete case</Button>
           )}
         </aside>
       </div>

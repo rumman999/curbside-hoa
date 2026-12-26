@@ -21,13 +21,13 @@ export function StatusTag({ status }: { status: Case["status"] }) {
 
 export function CaseRow({ c, p, extra }: { c: Case; p?: Property; extra?: React.ReactNode }) {
   return (
-    <Link href={`/cases/${c.id}`} className="flex items-center gap-4 border-b border-[#C9D3C6] py-3 hover:bg-[#E9EFE7] px-2">
+    <Link href={`/cases/${c.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#C9D3C6] py-3 hover:bg-[#E9EFE7] px-2">
       <Plaque number={p?.number ?? "?"} size="sm" />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-48">
         <div className="truncate font-semibold">{ruleById(c.ruleId).title}</div>
         <div className="truncate text-sm text-[#45554B]">{p ? `${p.street} · ${p.owner}` : "Unknown property"} · {c.id.toUpperCase()}</div>
       </div>
-      <div className="flex flex-col items-end gap-1">
+      <div className="ml-auto flex flex-wrap items-end justify-end gap-1 sm:flex-col">
         <StatusTag status={c.status} />
         <CureTag c={c} />
         {extra}
